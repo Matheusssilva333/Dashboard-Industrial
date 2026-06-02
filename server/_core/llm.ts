@@ -219,7 +219,7 @@ const resolveApiUrl = () =>
 
 const assertApiKey = () => {
   if (!ENV.forgeApiKey) {
-    throw new Error("OPENAI_API_KEY is not configured");
+    throw new Error("BUILT_IN_FORGE_API_KEY is not configured");
   }
 };
 
@@ -293,6 +293,9 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
 
   if (model) {
     payload.model = model;
+  } else if (ENV.defaultModel) {
+    // Use configured default model when caller didn't specify one (useful for Manus/Forge)
+    payload.model = ENV.defaultModel;
   }
 
   if (tools && tools.length > 0) {
