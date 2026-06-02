@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { defineConfig, type Plugin, type ViteDevServer } from "vite";
-// Dev-only plugins are dynamically imported below to avoid requiring them at runtime in production
+import type { Plugin, ViteDevServer } from "vite";
+// Dev-only plugins and defineConfig are dynamically imported below to avoid requiring them at runtime in production
 
 // =============================================================================
 // Manus Debug Collector - Vite Plugin
@@ -156,6 +156,7 @@ export default async function () {
 
   const plugins = [react(), tailwindcss()];
 
+  const { defineConfig } = await import('vite');
   return defineConfig({
     plugins,
     resolve: {
