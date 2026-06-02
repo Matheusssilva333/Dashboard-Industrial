@@ -3,10 +3,14 @@ import fs from "fs";
 import { type Server } from "http";
 import { nanoid } from "nanoid";
 import path from "path";
-import { createServer as createViteServer } from "vite";
-import viteConfig from "../../vite.config";
 
+// Note: Vite is only required in development. Import dynamically inside setupVite
+// so production build doesn't attempt to resolve 'vite' at runtime.
 export async function setupVite(app: Express, server: Server) {
+  const { createServer: createViteServer } = await import("vite");
+  // import vite config dynamically as well
+  const viteConfig = (await import("../../vite.config"))?.default;
+
   const serverOptions = {
     middlewareMode: true,
     hmr: { server },
@@ -41,7 +45,10 @@ export async function setupVite(app: Express, server: Server) {
       const page = await vite.transformIndexHtml(url, template);
       res.status(200).set({ "Content-Type": "text/html" }).end(page);
     } catch (e) {
-      vite.ssrFixStacktrace(e as Error);
+      // vite may not be defined if import failed; guard
+      try {
+        vite.ssrFixStacktrace(e as Error);
+      } catch {}
       next(e);
     }
   });
