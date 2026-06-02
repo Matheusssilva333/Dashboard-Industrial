@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: dashboard-industrial
+    env: node
+    runtime: node:20
+    plan: starter
+    region: oregon
+    buildCommand: "npm ci && npm run build && npm prune --production"
+    startCommand: "npm run start"
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+    disk: 1024
+    autoDeploy: true
+
+# Notes:
+# - Render will provide $PORT automatically; the server falls back to process.env.PORT.
+# - The build step runs npm prune --production to remove devDependencies before starting (as requested).
+# - Adjust `region` and `plan` to match your Render account preferences.
