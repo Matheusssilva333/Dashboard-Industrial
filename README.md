@@ -9,7 +9,7 @@ O backend do sistema foi projetado para simular o fluxo real de telemetria de um
 
 *   **Simulador de Telemetria IoT (Python):** Script assíncrono que gera dados flutuantes fictícios de sensores automotivos e os injeta via API a cada 5 segundos.
 *   **Orquestração de Dados (Java & API):** Microsserviço em Java responsável pelo tratamento de regras de negócio pesadas e roteamento das métricas.
-*   **Camada de Persistência (SQL & Supabase):** Banco de dados relacional modelado via **DBeaver** e hospedado no **Supabase**, utilizando queries otimizadas e triggers para cálculo de KPIs como *MTBF* (Tempo Médio Entre Falhas) e *MTTR* (Tempo Médio para Reparo).
+*   **Camada de Persistência (SQL & Supabase):** Banco de dados relacional modelado via **DBeaver** e hospedado no **Firebase**, utilizando queries otimizadas e triggers para cálculo de KPIs como *MTBF* (Tempo Médio Entre Falhas) e *MTTR* (Tempo Médio para Reparo).
 
 ---
 
@@ -42,6 +42,6 @@ Para garantir que um sistema autônomo industrial seja viável em produção, a 
 ## 🛠️ Stack Tecnológica Utilizada
 
 *   **Backend & Automação:** Python 3.11, Java 17, Postman (Validação de Endpoints), Windows PowerShell (Scripts de automação local).
-*   **Banco de Dados & Cloud:** SQL, Supabase (PostgreSQL), Firebase, DBeaver.
+*   **Banco de Dados & Cloud:** SQL, Firebase, DBeaver.
 *   **Ecosystem de IA:** Engenharia de Prompt Avançada, Frameworks RAG, Claude Code, Gemini CLI.
 *   **Security Suite:** Kali Linux (Ambiente de testes), Ubuntu Server (Hospedagem simulada), Burp Suite, SQLmap, Nmap, Wireshark.
