@@ -1,0 +1,6 @@
+pandas
+faker
+python-dotenv
+psycopg2-binary
+numpy
+matplotlib
