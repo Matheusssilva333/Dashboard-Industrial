@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monitoramento de Vasos de Pressão — NR-13</title>
+<link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <svg class="brand__mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="14" y="4" width="20" height="7" rx="2" fill="#C99A4E"/>
+      <path d="M10 11 h28 v22 a14 14 0 0 1 -28 0 z" fill="#151E27" stroke="#37465A" stroke-width="1.5"/>
+      <path d="M10 11 h28 v22 a14 14 0 0 1 -28 0 z" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.35"/>
+      <circle cx="24" cy="26" r="9" fill="none" stroke="#34C77B" stroke-width="1.6"/>
+      <line x1="24" y1="26" x2="29" y2="21" stroke="#E8EDF3" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="24" cy="26" r="1.6" fill="#E8EDF3"/>
+      <circle cx="14" cy="15" r="1" fill="#0A0F14"/>
+      <circle cx="34" cy="15" r="1" fill="#0A0F14"/>
+    </svg>
+    <div class="brand__text">
+      <h1>Painel de Vasos de Pressão</h1>
+      <p>Unidade UT2 / UGAV · Ref. NR-13</p>
+    </div>
+  </div>
+  <div class="topbar__status">
+    <div class="status-chip"><span class="status-dot" id="conn-dot"></span><span id="conn-text">conectando…</span></div>
+    <div class="status-chip"><span id="vessel-count">–</span> vasos monitorados</div>
+    <div class="clock" id="clock">--:--:--</div>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="main-col">
+    <p class="section-label">Frota de vasos — leitura ao vivo</p>
+    <div class="vessel-grid" id="vessel-grid"></div>
+  </div>
+
+  <div class="sidebar">
+    <div>
+      <p class="section-label">Painel de alarmes</p>
+      <div class="annunciator">
+        <div class="annunciator__list" id="alert-list">
+          <div class="annunciator__empty">Nenhum alerta registrado ainda.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="legend__row"><span class="legend__dot" style="background:var(--safe)"></span><b>Normal</b> — dentro da faixa de operação (PO).</div>
+      <div class="legend__row"><span class="legend__dot" style="background:var(--warn)"></span><b>Atenção</b> — acima de 90% da PMTA ou da temp. de projeto.</div>
+      <div class="legend__row"><span class="legend__dot" style="background:var(--crit)"></span><b>Crítico</b> — atingiu a PMTA / vibração fora do limite.</div>
+      <div style="margin-top:8px; color:var(--text-faint)">PMTA = Pressão Máxima de Trabalho Admissível (NR-13).</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer-note">
+  Sistema de simulação para fins de estudo e demonstração — os valores exibidos são gerados por um modelo de deriva física,
+  não correspondem a instrumentação real de campo.
+</div>
+
+<div id="modal-root"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
