@@ -1,10 +1,6 @@
 """
 Simulador de telemetria para vasos de pressão.
 
-Baseado na ideia original do repositório Dashboard-Industrial (drift físico
-em vez de ruído puramente aleatório), mas com grandezas e limites de um
-vaso de pressão industrial: pressão (kgf/cm²), temperatura (°C), nível (%)
-e vibração (mm/s), avaliados sempre contra a PMTA/PO cadastrada do vaso.
 """
 from __future__ import annotations
 
